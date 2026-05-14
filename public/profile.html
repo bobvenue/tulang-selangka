@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:system-ui, Arial;
+    }
+
+    body{
+      display:flex;
+      min-height:100vh;
+      background:#f4f6f9;
+    }
+
+    .sidebar{
+      width:260px;
+      background:#111827;
+      color:white;
+      padding:20px;
+    }
+
+    .sidebar a{
+      display:block;
+      padding:10px;
+      color:#cbd5e1;
+      text-decoration:none;
+      border-radius:10px;
+      margin-bottom:8px;
+    }
+
+    .sidebar a:hover{
+      background:#1f2937;
+      color:white;
+    }
+
+    .main{
+      flex:1;
+      padding:20px;
+    }
+
+    .card{
+      background:white;
+      padding:20px;
+      border-radius:12px;
+      margin-bottom:15px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:15px;
+      margin-top:20px;
+    }
+
+    img{
+      width:80px;
+      height:80px;
+      border-radius:50%;
+      object-fit:cover;
+      cursor:pointer;
+    }
+
+    input[type="file"]{
+      display:none;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <h2>🦴 Komunitas</h2>
+
+    <a href="dashboard.html">Dashboard</a>
+    <a href="profile.html">Profile</a>
+    <a href="kegiatan.html">Kegiatan</a>
+    <a href="artikel.html">Artikel</a>
+    <a href="index.html">Logout</a>
+
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <div class="card">
+      <h1>Profile 👤</h1>
+      <p>Kelola data akun kamu</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <h2>Nama</h2>
+        <p id="username">User</p>
+      </div>
+
+      <div class="card">
+        <h2>Email</h2>
+        <p id="email">-</p>
+      </div>
+
+      <div class="card">
+        <h2>No HP</h2>
+        <p id="hp">-</p>
+      </div>
+
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+
+      <h2>Foto Profile</h2>
+
+      <label for="upload-photo">
+        <img src="images/default.jpg" id="profile-preview">
+      </label>
+
+      <input type="file" id="upload-photo" accept="image/*">
+
+    </div>
+
+  </div>
+
+  <!-- SCRIPT FULL INTEGRATION -->
+  <script>
+
+    // 🔐 cek login
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+
+    // 📦 ambil user JSON
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    if (user) {
+
+      document.getElementById("username").innerText = user.nama;
+      document.getElementById("email").innerText = user.email;
+      document.getElementById("hp").innerText = user.hp;
+
+      if (user.photo) {
+        document.getElementById("profile-preview").src = user.photo;
+      }
+
+    }
+
+    // 📸 upload foto + update user JSON
+    document.getElementById("upload-photo").addEventListener("change", function () {
+
+      const file = this.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+
+      reader.onload = function (e) {
+
+        document.getElementById("profile-preview").src = e.target.result;
+
+        let user = JSON.parse(localStorage.getItem("user"));
+        user.photo = e.target.result;
+
+        localStorage.setItem("user", JSON.stringify(user));
+
+      };
+
+      reader.readAsDataURL(file);
+
+    });
+
+  </script>
+
+</body>
+</html>

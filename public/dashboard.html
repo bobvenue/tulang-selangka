@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    TSC Community
+  </title>
+
+  <!-- FONT -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- CSS -->
+
+  <link
+    rel="stylesheet"
+    href="css/dashboard.css"
+  >
+
+</head>
+
+<body>
+
+  <!-- BACKGROUND GLOW -->
+
+  <div class="glow glow1"></div>
+  <div class="glow glow2"></div>
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <div class="brand">
+
+      TSC
+
+    </div>
+
+    <nav>
+
+      <a href="#">
+        Home
+      </a>
+
+      <a href="#">
+        Community
+      </a>
+
+      <a href="#">
+        Explore
+      </a>
+
+      <a href="#">
+        Profile
+      </a>
+
+    </nav>
+
+    <button id="logoutBtn">
+
+      Logout
+
+    </button>
+
+  </aside>
+
+  <!-- MAIN -->
+
+  <main class="main">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+      <h1 id="welcomeText">
+
+        Good Evening,
+        <br>
+        User
+
+      </h1>
+
+      <p>
+
+        Welcome back to the
+        futuristic community platform.
+
+      </p>
+
+    </section>
+
+    <!-- CREATE POST -->
+
+    <section class="create-post">
+
+      <textarea
+        id="postInput"
+        placeholder="Share something with the community..."
+      ></textarea>
+
+      <div class="post-action">
+
+        <button id="postBtn">
+
+          Publish
+
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- FEED -->
+
+    <section
+      id="postFeed"
+      class="feed"
+    >
+
+    </section>
+
+  </main>
+
+  <!-- RIGHT PANEL -->
+
+  <aside class="right-panel">
+
+    <div class="profile-card">
+
+      <div class="avatar">
+
+        U
+
+      </div>
+
+      <h2 id="profileName">
+
+        Username
+
+      </h2>
+
+      <span>
+
+        Community Member
+
+      </span>
+
+    </div>
+
+    <div class="info-card">
+
+      <h3>
+        Notifications
+      </h3>
+
+      <p>
+        No new notifications.
+      </p>
+
+    </div>
+
+    <div class="info-card">
+
+      <h3>
+        Community Status
+      </h3>
+
+      <p>
+        System online.
+      </p>
+
+    </div>
+
+  </aside>
+
+  <!-- AUTH -->
+
+  <script
+    type="module"
+    src="js/auth-guard.js"
+  ></script>
+
+  <!-- LOGOUT -->
+
+  <script
+    type="module"
+    src="js/logout.js"
+  ></script>
+
+  <!-- DASHBOARD -->
+
+  <script
+    type="module"
+    src="js/dashboard.js"
+  ></script>
+
+</body>
+
+</html>

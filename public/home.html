@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    Tulang Selangka Community
+  </title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/home.css">
+
+</head>
+
+<body>
+
+  <!-- LOGO TOP RIGHT -->
+
+  <img
+    src="images/logo.png"
+    alt="Logo"
+    class="logo-top"
+      <!-- HERO -->
+
+  <div class="container">
+
+    <h1>
+      Tulang
+      <br>
+      Selangka
+      <br>
+      Community
+    </h1>
+
+    <p>
+      Platform currency komunitas modern untuk
+      transfer coin, member system, dan aktivitas
+      digital komunitas.
+    </p>
+
+    <!-- BUTTON -->
+
+    <div class="buttons">
+
+      <a
+        href="login.html"
+        class="btn login"
+      >
+        Login
+      </a>
+
+      <a
+        href="register.html"
+        class="btn register"
+      >
+        Register
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- AUTO LOGIN -->
+
+  <script>
+
+    const isLoggedIn =
+    localStorage.getItem(
+      "isLoggedIn"
+    );
+
+    if(isLoggedIn === "true"){
+
+      window.location.href =
+      "dashboard.html";
+
+    }
+
+  </script>
+
+</body>
+
+</html>

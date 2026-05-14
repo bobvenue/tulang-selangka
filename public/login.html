@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Login</title>
+
+  <!-- FONT -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+
+      font-family:'Space Grotesk',sans-serif;
+    }
+
+    body{
+
+      min-height:100vh;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      background:
+      linear-gradient(
+        rgba(0,0,0,0.65),
+        rgba(0,0,0,0.8)
+      ),
+      url("images/home.png");
+
+      background-size:cover;
+      background-position:center;
+
+      color:white;
+    }
+
+    .card{
+
+      width:100%;
+      max-width:420px;
+
+      padding:40px;
+
+      border-radius:28px;
+
+      background:
+      rgba(0,0,0,0.35);
+
+      backdrop-filter:blur(14px);
+
+      border:
+      1px solid rgba(255,255,255,0.08);
+
+      box-shadow:
+      0 0 40px rgba(0,0,0,0.4);
+    }
+
+    h1{
+
+      font-size:42px;
+
+      margin-bottom:10px;
+
+      font-family:'Syne',sans-serif;
+
+      text-transform:uppercase;
+
+      letter-spacing:-2px;
+    }
+
+    p{
+
+      color:#cbd5e1;
+
+      margin-bottom:30px;
+
+      line-height:1.7;
+    }
+
+    input{
+
+      width:100%;
+
+      padding:15px;
+
+      margin-bottom:15px;
+
+      border:none;
+
+      border-radius:14px;
+
+      background:
+      rgba(255,255,255,0.08);
+
+      color:white;
+
+      outline:none;
+    }
+
+    input::placeholder{
+      color:#94a3b8;
+    }
+
+    button{
+
+      width:100%;
+
+      padding:15px;
+
+      border:none;
+
+      border-radius:14px;
+
+      background:#2563eb;
+
+      color:white;
+
+      font-weight:700;
+
+      cursor:pointer;
+
+      transition:0.3s;
+    }
+
+    button:hover{
+
+      background:#3b82f6;
+
+      transform:translateY(-2px);
+    }
+
+    .bottom{
+
+      margin-top:20px;
+
+      text-align:center;
+    }
+
+    .bottom a{
+
+      color:#60a5fa;
+
+      text-decoration:none;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="card">
+
+    <h1>Login</h1>
+
+    <p>
+      Masuk ke sistem Tulang Selangka Coin.
+    </p>
+
+    <input
+      type="email"
+      id="email"
+      placeholder="Email"
+    >
+
+    <input
+      type="password"
+      id="password"
+      placeholder="Password"
+    >
+
+    <button id="loginBtn">
+      Login
+    </button>
+
+    <div class="bottom">
+
+      Belum punya akun?
+
+      <a href="register.html">
+        Register
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- LOGIN SCRIPT -->
+
+  <script type="module">
+
+    import { auth }
+    from "./js/firebase-config.js";
+
+    import {
+      signInWithEmailAndPassword,
+      onAuthStateChanged
+    }
+    from "https://www.gstatic.com/firebasejs/11.7.1/firebase-auth.js";
+
+    /* AUTO LOGIN */
+
+    onAuthStateChanged(auth,(user)=>{
+
+      if(user){
+
+        window.location.href =
+        "dashboard.html";
+
+      }
+
+    });
+
+    /* LOGIN */
+
+    const loginBtn =
+    document.getElementById("loginBtn");
+
+    loginBtn.addEventListener(
+    "click",
+
+    async ()=>{
+
+      const email =
+      document.getElementById("email").value;
+
+      const password =
+      document.getElementById("password").value;
+
+      if(!email || !password){
+
+        alert("Isi semua field");
+        return;
+
+      }
+
+      try{
+
+        await signInWithEmailAndPassword(
+          auth,
+          email,
+          password
+        );
+
+        alert("Login berhasil");
+
+        window.location.href =
+        "dashboard.html";
+
+      }catch(error){
+
+        alert(error.message);
+
+      }
+
+    });
+
+  </script>
+
+</body>
+
+</html>

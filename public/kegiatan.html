@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kegiatan</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:system-ui, Arial;
+    }
+
+    body{
+      display:flex;
+      min-height:100vh;
+      background:#f4f6f9;
+    }
+
+    .sidebar{
+      width:260px;
+      background:#111827;
+      color:white;
+      padding:20px;
+    }
+
+    .sidebar a{
+      display:block;
+      padding:10px;
+      color:#cbd5e1;
+      text-decoration:none;
+      border-radius:10px;
+      margin-bottom:8px;
+    }
+
+    .sidebar a:hover{
+      background:#1f2937;
+      color:white;
+    }
+
+    .main{
+      flex:1;
+      padding:20px;
+    }
+
+    .card{
+      background:white;
+      padding:20px;
+      border-radius:12px;
+      margin-bottom:15px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:15px;
+      margin-top:20px;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:white;
+      padding:15px;
+      border-radius:12px;
+      margin-bottom:20px;
+    }
+
+    img{
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      object-fit:cover;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <h2>🦴 Komunitas</h2>
+
+    <a href="dashboard.html">Dashboard</a>
+    <a href="profile.html">Profile</a>
+    <a href="kegiatan.html">Kegiatan</a>
+    <a href="artikel.html">Artikel</a>
+    <a href="index.html">Logout</a>
+
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOP -->
+    <div class="topbar">
+
+      <h2>Kegiatan 🎉</h2>
+
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="images/default.jpg" id="profile-preview">
+        <span id="username">User</span>
+      </div>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="card">
+      <h1>Daftar Kegiatan</h1>
+      <p>Aktivitas komunitas terbaru</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <h2>Meet Up</h2>
+        <p>Kopdar komunitas minggu depan.</p>
+      </div>
+
+      <div class="card">
+        <h2>Diskusi</h2>
+        <p>Sharing pengalaman member.</p>
+      </div>
+
+      <div class="card">
+        <h2>Event</h2>
+        <p>Event tahunan komunitas.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- SCRIPT FULL INTEGRATION -->
+  <script>
+
+    // 🔐 cek login
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+
+    // 📦 ambil user JSON
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    if (user) {
+
+      document.getElementById("username").innerText = user.nama;
+
+      if (user.photo) {
+        document.getElementById("profile-preview").src = user.photo;
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>

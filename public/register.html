@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Register</title>
+
+  <!-- FONT -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+
+      font-family:'Space Grotesk',sans-serif;
+    }
+
+    body{
+
+      min-height:100vh;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      background:
+      linear-gradient(
+        rgba(0,0,0,0.65),
+        rgba(0,0,0,0.8)
+      ),
+      url("images/home.png");
+
+      background-size:cover;
+      background-position:center;
+
+      color:white;
+    }
+
+    .card{
+
+      width:100%;
+      max-width:430px;
+
+      padding:40px;
+
+      border-radius:28px;
+
+      background:
+      rgba(0,0,0,0.35);
+
+      backdrop-filter:blur(14px);
+
+      border:
+      1px solid rgba(255,255,255,0.08);
+
+      box-shadow:
+      0 0 40px rgba(0,0,0,0.4);
+    }
+
+    h1{
+
+      font-size:42px;
+
+      margin-bottom:10px;
+
+      font-family:'Syne',sans-serif;
+
+      text-transform:uppercase;
+
+      letter-spacing:-2px;
+    }
+
+    p{
+
+      color:#cbd5e1;
+
+      margin-bottom:30px;
+
+      line-height:1.7;
+    }
+
+    input{
+
+      width:100%;
+
+      padding:15px;
+
+      margin-bottom:15px;
+
+      border:none;
+
+      border-radius:14px;
+
+      background:
+      rgba(255,255,255,0.08);
+
+      color:white;
+
+      outline:none;
+    }
+
+    input::placeholder{
+      color:#94a3b8;
+    }
+
+    button{
+
+      width:100%;
+
+      padding:15px;
+
+      border:none;
+
+      border-radius:14px;
+
+      background:#22c55e;
+
+      color:white;
+
+      font-weight:700;
+
+      cursor:pointer;
+
+      transition:0.3s;
+    }
+
+    button:hover{
+
+      background:#16a34a;
+
+      transform:translateY(-2px);
+    }
+
+    .bottom{
+
+      margin-top:20px;
+
+      text-align:center;
+    }
+
+    .bottom a{
+
+      color:#60a5fa;
+
+      text-decoration:none;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="card">
+
+    <h1>Register</h1>
+
+    <p>
+      Buat akun baru Tulang Selangka Coin.
+    </p>
+
+    <input
+      type="text"
+      id="username"
+      placeholder="Username"
+    >
+
+    <input
+      type="email"
+      id="email"
+      placeholder="Email"
+    >
+
+    <input
+      type="password"
+      id="password"
+      placeholder="Password"
+    >
+
+    <button id="registerBtn">
+      Register
+    </button>
+
+    <div class="bottom">
+
+      Sudah punya akun?
+
+      <a href="login.html">
+        Login
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- REGISTER SCRIPT -->
+
+  <script type="module">
+
+    import { auth, db }
+    from "./js/firebase-config.js";
+
+    import {
+      createUserWithEmailAndPassword,
+      updateProfile
+    }
+    from "https://www.gstatic.com/firebasejs/11.7.1/firebase-auth.js";
+
+    import {
+      doc,
+      setDoc
+    }
+    from "https://www.gstatic.com/firebasejs/11.7.1/firebase-firestore.js";
+
+    const registerBtn =
+    document.getElementById("registerBtn");
+
+    registerBtn.addEventListener(
+    "click",
+
+    async ()=>{
+
+      const username =
+      document.getElementById("username").value;
+
+      const email =
+      document.getElementById("email").value;
+
+      const password =
+      document.getElementById("password").value;
+
+      if(
+        !username ||
+        !email ||
+        !password
+      ){
+
+        alert("Isi semua field");
+        return;
+
+      }
+
+      try{
+
+        /* CREATE ACCOUNT */
+
+        const userCredential =
+        await createUserWithEmailAndPassword(
+          auth,
+          email,
+          password
+        );
+
+        const user =
+        userCredential.user;
+
+        /* UPDATE PROFILE */
+
+        await updateProfile(
+          user,
+          {
+            displayName:username
+          }
+        );
+
+        /* SAVE DATABASE */
+
+        await setDoc(
+
+          doc(db,"users",user.uid),
+
+          {
+
+            uid:user.uid,
+
+            username:username,
+
+            email:email,
+
+            saldo:1000,
+
+            role:"member",
+
+            createdAt:
+            new Date()
+
+          }
+
+        );
+
+        alert("Register berhasil");
+
+        window.location.href =
+        "dashboard.html";
+
+      }catch(error){
+
+        alert(error.message);
+
+      }
+
+    });
+
+  </script>
+
+</body>
+
+</html>
